@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sana Bir Sorum Var! 🐱</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffeef2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            max-width: 400px;
+            width: 90%;
+            z-index: 10;
+        }
+
+        .emoji-container {
+            font-size: 100px;
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            user-select: none;
+        }
+
+        .bounce { animation: bounce 1s infinite alternate; }
+        @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-15px); } }
+
+        .shake { animation: shake 0.5s infinite; }
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(0px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(2px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(2px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        h1 {
+            color: #d63384;
+            font-size: 24px;
+            margin-bottom: 25px;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            min-height: 50px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.1s ease;
+        }
+
+        .yes-btn { background-color: #4caf50; color: white; position: relative; }
+        .no-btn { background-color: #f44336; color: white; position: relative; }
+
+        .runaway {
+            position: fixed !important;
+            z-index: 999;
+        }
+
+        .hide { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="emoji-container bounce" id="emoji-box">🐱</div>
+        <h1 id="question-text">Beni seviyor musun? 🥺</h1>
+
+        <div class="buttons">
+            <button id="yes-btn" class="yes-btn" onmouseover="triggerYes()" onclick="triggerYes()">Evet</button>
+            <button id="no-btn" class="no-btn" onmouseover="triggerNo()" onclick="triggerNo()">Hayır</button>
+        </div>
+    </div>
+
+    <script>
+        let yesCount = 0;
+        let noCount = 0;
+
+        const emojiBox = document.getElementById('emoji-box');
+        const questionText = document.getElementById('question-text');
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+
+        function moveButton(button) {
+            button.classList.add('runaway');
+            const x = Math.random() * (window.innerWidth - button.offsetWidth - 60) + 30;
+            const y = Math.random() * (window.innerHeight - button.offsetHeight - 60) + 30;
+            
+            button.style.left = `${x}px`;
+            button.style.top = `${y}px`;
+        }
+
+        function triggerYes() {
+            if (yesCount < 5) {
+                yesCount++;
+                emojiBox.innerHTML = "😜";
+                emojiBox.className = "emoji-container shake";
+                
+                const trolls = ["Yakalayamazsın kiii! 🤪", "Iı-ıh buradayım! 😝", "Yaa basamazsın ki! 🥳", "Yavaşş! Hızlı olan kazanır 🏃‍♀️", "Az kaldı gayret! 😂"];
+                questionText.innerHTML = trolls[yesCount - 1];
+                
+                moveButton(yesBtn);
+            } else {
+                handleFinalYes();
+            }
+        }
+
+        function handleFinalYes() {
+            yesBtn.style.position = "relative";
+            yesBtn.style.left = "0";
+            yesBtn.style.top = "0";
+            yesBtn.classList.remove('runaway');
+            
+            emojiBox.innerHTML = "😻🐈‍⬛❤️";
+            emojiBox.className = "emoji-container bounce";
+            // İstediğin o büyük son mesajı eklendi:
+            questionText.innerHTML = "BENDE SENİİ ÇOOK SEVİYORUMMM İREMMİMM🖤";
+            
+            yesBtn.classList.add('hide');
+            noBtn.classList.add('hide');
+        }
+
+        function triggerNo() {
+            if (noCount < 3) {
+                noCount++;
+                emojiBox.innerHTML = "😼";
+                emojiBox.className = "emoji-container";
+                questionText.innerHTML = "O butona basamazsın! ❌";
+                moveButton(noBtn);
+            } else {
+                noBtn.classList.add('hide');
+                emojiBox.innerHTML = "😾👉👈";
+                emojiBox.className = "emoji-container shake";
+                // Hayır butonunun sonundaki o trip mesajı eklendi:
+                questionText.innerHTML = "YALAN SÖYLEMEEE BENI SEVİYORSUUN İREMM 😤🤫";
+                
+                yesBtn.style.position = "relative";
+                yesBtn.style.left = "0";
+                yesBtn.style.top = "0";
+                yesBtn.classList.remove('runaway');
+            }
+        }
+    </script>
+</body>
+</html>
+
